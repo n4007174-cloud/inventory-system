@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>StockTrack | Inventory Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand"><span class="logo">&#9638;</span> StockTrack</div>
+            <span class="tagline">Inventory Management System</span>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="stats">
+            <div class="stat">
+                <span class="stat-label">Total products</span>
+                <span class="stat-value" id="statProducts">0</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Units in stock</span>
+                <span class="stat-value" id="statUnits">0</span>
+            </div>
+            <div class="stat stat-warn">
+                <span class="stat-label">Low stock items</span>
+                <span class="stat-value" id="statLow">0</span>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="card-head">
+                <h2>Add new product</h2>
+            </div>
+            <form id="productForm" class="form-grid">
+                <label>Product name
+                    <input id="name" placeholder="e.g. Notebook" required />
+                </label>
+                <label>Opening quantity
+                    <input id="quantity" type="number" min="0" value="0" required />
+                </label>
+                <label>Low-stock limit
+                    <input id="limit" type="number" min="0" value="5" required />
+                </label>
+                <button class="btn primary" type="submit">Add product</button>
+            </form>
+        </section>
+
+        <section class="card">
+            <div class="card-head">
+                <h2>Products</h2>
+                <input id="search" class="search" placeholder="Search products..." />
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Quantity</th>
+                            <th>Limit</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="products"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="card-head">
+                <h2>Stock history</h2>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Product</th>
+                            <th>Type</th>
+                            <th>Quantity</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactions"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <div id="toasts" class="toasts"></div>
+    <script src="script.js"></script>
+</body>
+
+</html>
