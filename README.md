@@ -24,3 +24,6 @@ Node.js, Express, MongoDB (Mongoose)
 | POST | /api/products/:id/stock | Stock in/out (body: `{ "type": "IN" or "OUT", "quantity": 5 }`) |
 | GET | /api/products/low-stock | List low-stock products |
 | GET | /api/transactions | Stock history |
+- Web dashboard with summary cards, search and low-stock badges
+
+After `npm run dev`, open http://localhost:5055
